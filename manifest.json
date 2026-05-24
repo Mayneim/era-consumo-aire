@@ -1,0 +1,28 @@
+{
+  "name": "Control de Consumo de Aire",
+  "short_name": "Consumo Aire",
+  "description": "Tabla de cálculo de consumo de aire en ejercicios SCBA/ERA con cronómetro, autonomía restante y exportación a Excel/PDF.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0b3d91",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

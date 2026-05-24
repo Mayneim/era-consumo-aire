@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Consumo de Aire</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b3d91">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Consumo Aire">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.0/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Control de Consumo de Aire</h1>
+        <div class="actions">
+            <button id="addBinomio" class="btn btn-primary">+ Añadir Binomio</button>
+            <button id="exportExcel" class="btn btn-success">Exportar a Excel</button>
+            <button id="exportPDF" class="btn btn-danger">Exportar a PDF</button>
+            <button id="resetAll" class="btn btn-secondary">Reiniciar todo</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="table-container">
+            <table id="consumoTable">
+                <thead>
+                    <tr>
+                        <th>BINOMIOS</th>
+                        <th>NOMBRES</th>
+                        <th>Litros de Botella</th>
+                        <th>Presión Inicio</th>
+                        <th>Presión Final</th>
+                        <th>Consumo de Bares</th>
+                        <th>Litros Consumidos</th>
+                        <th>Litros/Minuto</th>
+                        <th>Autonomía Restante Aprox</th>
+                        <th>Tiempo para la Reserva (<input type="number" id="presionReserva" value="55" min="0" max="300" step="1"> bar)</th>
+                        <th>Cronómetro</th>
+                        <th>Botones Crono</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Las filas se generan dinámicamente en JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Registro del Service Worker para que funcione como PWA / offline
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then((reg) => console.log('Service Worker registrado:', reg.scope))
+                    .catch((err) => console.warn('No se pudo registrar el Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>

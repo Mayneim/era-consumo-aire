@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Fondo (área completa para maskable) -->
+  <rect width="512" height="512" fill="#0b3d91"/>
+
+  <!-- Cuerpo del manómetro -->
+  <circle cx="256" cy="240" r="150" fill="#ffffff" stroke="#1e6cf2" stroke-width="10"/>
+
+  <!-- Marcas del manómetro -->
+  <g stroke="#0b3d91" stroke-width="6" stroke-linecap="round">
+    <line x1="256" y1="110" x2="256" y2="128"/>
+    <line x1="126" y1="240" x2="144" y2="240"/>
+    <line x1="368" y1="240" x2="386" y2="240"/>
+    <line x1="164" y1="148" x2="177" y2="161"/>
+    <line x1="335" y1="148" x2="348" y2="161"/>
+    <line x1="164" y1="332" x2="177" y2="319"/>
+    <line x1="335" y1="332" x2="348" y2="319"/>
+  </g>
+
+  <!-- Marcas menores -->
+  <g stroke="#94a3b8" stroke-width="3" stroke-linecap="round">
+    <line x1="256" y1="100" x2="256" y2="108"/>
+    <line x1="200" y1="113" x2="204" y2="121"/>
+    <line x1="312" y1="113" x2="308" y2="121"/>
+  </g>
+
+  <!-- Zona de peligro (rojo) en el lado izquierdo -->
+  <path d="M 256 240 L 126 240 A 130 130 0 0 1 162 153 Z" fill="#fee2e2" opacity="0.7"/>
+
+  <!-- Zona segura (verde) -->
+  <path d="M 256 240 L 350 153 A 130 130 0 0 1 386 240 Z" fill="#dcfce7" opacity="0.7"/>
+
+  <!-- Aguja indicadora -->
+  <line x1="256" y1="240" x2="345" y2="170" stroke="#d33a3a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Pivote central -->
+  <circle cx="256" cy="240" r="14" fill="#0b3d91"/>
+  <circle cx="256" cy="240" r="6" fill="#ffffff"/>
+
+  <!-- Etiqueta BAR -->
+  <text x="256" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#0b3d91" font-weight="900" letter-spacing="2">BAR</text>
+
+  <!-- Texto inferior -->
+  <text x="256" y="450" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" fill="#ffffff" font-weight="900" letter-spacing="1">CONSUMO</text>
+</svg>

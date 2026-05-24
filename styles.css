@@ -1,0 +1,219 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f4f6f8;
+    color: #1f2d3d;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    font-size: 1.6rem;
+    color: #0b3d91;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.05s, filter 0.15s;
+}
+
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary   { background: #1e6cf2; color: #fff; }
+.btn-success   { background: #18a957; color: #fff; }
+.btn-danger    { background: #d33a3a; color: #fff; }
+.btn-secondary { background: #6b7280; color: #fff; }
+.btn-small     { padding: 4px 8px; font-size: 0.75rem; }
+
+.btn-start  { background: #18a957; color: #fff; }
+.btn-pause  { background: #f0a500; color: #fff; }
+.btn-reset  { background: #d33a3a; color: #fff; }
+
+.table-container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1400px;
+}
+
+thead {
+    background: #0b3d91;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+th {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: 600;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+th input[type="number"] {
+    width: 50px;
+    padding: 2px 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    text-align: center;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+th input[type="number"]:focus {
+    outline: 2px solid #fff;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+td {
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+tbody tr td {
+    background: var(--color-suave, #fafbfc);
+}
+
+.binomio-cell {
+    font-weight: 700;
+    font-size: 1.3rem;
+    background: var(--color-fuerte, #eef2ff) !important;
+    color: #fff;
+    width: 70px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.binomio-cell .delete-btn {
+    color: #fff;
+    opacity: 0.85;
+}
+.binomio-cell .delete-btn:hover { opacity: 1; color: #fff; }
+
+.calc-cell {
+    font-weight: 600;
+    color: #0b3d91;
+}
+
+.crono-cell {
+    width: 160px;
+}
+
+.crono-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 6px 4px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    text-align: center;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.5px;
+}
+
+.crono-display:focus {
+    outline: 2px solid #1e6cf2;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.crono-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100px;
+}
+
+.crono-buttons button {
+    width: 100%;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.55);
+    color: #1f2d3d;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: 2px solid #1e6cf2;
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+input::placeholder {
+    color: rgba(31, 45, 61, 0.45);
+}
+
+.delete-btn {
+    background: transparent;
+    color: #d33a3a;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 4px;
+}
+
+.delete-btn:hover { color: #a02020; }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.2rem; }
+    .btn { padding: 7px 12px; font-size: 0.8rem; }
+}
